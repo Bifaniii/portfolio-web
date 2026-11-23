@@ -35,9 +35,9 @@ export interface Book {
 
 export const PROFILE = {
   name: 'Guilherme Bifani',
-  role: 'Desenvolvedor Backend Java',
+  role: 'Analista de Sistemas · Backend Java',
   location: 'São Paulo, SP',
-  status: 'Aberto a vagas de Desenvolvedor Júnior',
+  status: 'Analista de Sistemas na Object Data',
   email: 'gbifani.tech@gmail.com',
   github: 'https://github.com/Bifaniii',
   linkedin: 'https://www.linkedin.com/in/guilhermebifani/',
@@ -142,7 +142,7 @@ export const PATH: PathStop[] = [
   {
     title: 'Análise e Desenvolvimento de Sistemas',
     place: 'Universidade Cruzeiro do Sul, Santo Amaro',
-    note: 'No 3º semestre, junto com o estágio de TI na Object Data.',
+    note: 'No 3º semestre, junto com o trabalho de Analista de Sistemas na Object Data.',
     current: true,
   },
 ];
