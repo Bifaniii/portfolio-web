@@ -1,0 +1,64 @@
+<section id="inicio" class="hero container">
+  <div>
+    <h1>Sites e sistemas para o <em>seu negócio</em></h1>
+    <p class="pitch">
+      Sou {{ profile.name }}, de São Paulo. Você me conta o que precisa e eu transformo em algo que funciona no
+      computador e no celular.
+    </p>
+    <div class="cta">
+      <a class="btn primary" [href]="quoteUrl" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
+      <a class="btn" href="#exemplos">Ver exemplos</a>
+    </div>
+  </div>
+  <img [src]="profile.photo" alt="Foto de Guilherme Bifani num café" width="640" height="800" fetchpriority="high" />
+</section>
+
+<section id="servicos" class="section">
+  <div class="container">
+    <h2 class="section-title">O que eu <em>faço</em></h2>
+    <ul class="cards">
+      @for (service of services; track service.title) {
+        <li>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="exemplos" class="section">
+  <div class="container">
+    <h2 class="section-title">Coisas que já <em>fiz</em></h2>
+    <ul class="cards">
+      @for (example of examples; track example.name) {
+        <li class="example">
+          <h3>{{ example.name }}</h3>
+          <p>{{ example.text }}</p>
+          <small>{{ example.origin }}</small>
+          @if (example.link) {
+            <a [href]="example.link.url" target="_blank" rel="noopener">{{ example.link.label }} ↗</a>
+          }
+        </li>
+      }
+    </ul>
+    <p class="more">
+      Quer saber como foram feitos?
+      <button type="button" class="btn" (click)="view.toggle()">Ver detalhes técnicos</button>
+    </p>
+  </div>
+</section>
+
+<section id="como-funciona" class="section">
+  <div class="container">
+    <h2 class="section-title">Como <em>funciona</em></h2>
+    <ol class="cards steps">
+      @for (step of steps; track step.title) {
+        <li>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

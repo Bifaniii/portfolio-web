@@ -31,8 +31,8 @@
         </div>
 
         <div class="visuals">
-        <figure class="diagram" aria-label="Arquitetura do Octopus: o front em Angular chama sete microsserviços (usuários, baias, medicações, internação, prescrição, doses e relatórios), todos validando o JWT emitido pelo de usuários. A internação consulta baias e usuários por REST e a prescrição agenda as doses no serviço de doses. Cada serviço tem seu MySQL com Flyway.">
-          <svg viewBox="0 0 360 310" role="img">
+        <figure class="diagram" aria-label="Arquitetura do Octopus: o front em Angular chama sete microsserviços (usuários, baias, medicações, internação, prescrição, doses e relatórios), todos validando o JWT emitido pelo de usuários. A internação consulta baias e usuários por REST e a prescrição agenda as doses no serviço de doses. O de relatórios lê os outros serviços e não tem banco; os outros seis têm cada um seu MySQL com Flyway.">
+          <svg viewBox="0 0 360 362" role="img">
             <defs>
               <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 10 5 0 10z" class="arrow-head" />
@@ -43,8 +43,8 @@
             <text x="180" y="30" class="label">front Angular</text>
             <path d="M180 42v24" class="edge" marker-end="url(#seta)" />
 
-            <rect x="4" y="68" width="352" height="166" rx="12" class="group" />
-            <text x="180" y="226" class="edge-label">todos validam o mesmo JWT</text>
+            <rect x="4" y="68" width="352" height="218" rx="12" class="group" />
+            <text x="180" y="278" class="edge-label">todos validam o mesmo JWT</text>
             <rect x="10" y="80" width="100" height="42" rx="8" class="node strong" />
             <text x="60" y="98" class="label">usuários</text>
             <text x="60" y="113" class="sub">login e JWT</text>
@@ -63,13 +63,16 @@
             <rect x="250" y="160" width="100" height="42" rx="8" class="node" />
             <text x="300" y="178" class="label">doses</text>
             <text x="300" y="193" class="sub">aplicação</text>
+            <rect x="10" y="214" width="340" height="42" rx="8" class="node" />
+            <text x="180" y="232" class="label">relatórios</text>
+            <text x="180" y="247" class="sub">PDF e planilha · lê os outros, sem banco</text>
             <path d="M95 160 145 124" class="edge dashed" marker-end="url(#seta)" />
             <path d="M60 158v-34" class="edge dashed" marker-end="url(#seta)" />
             <path d="M231 181h17" class="edge dashed" marker-end="url(#seta)" />
 
-            <path d="M180 234v18" class="edge" marker-end="url(#seta)" />
-            <rect x="4" y="254" width="352" height="40" rx="20" class="node warm" />
-            <text x="180" y="279" class="label">MySQL + Flyway, um schema por serviço</text>
+            <path d="M180 286v18" class="edge" marker-end="url(#seta)" />
+            <rect x="4" y="306" width="352" height="40" rx="20" class="node warm" />
+            <text x="180" y="331" class="label">MySQL + Flyway, um schema nos outros seis</text>
           </svg>
           <figcaption>Tracejado: chamadas REST entre serviços. Em vermelho, os que eu fiz.</figcaption>
         </figure>

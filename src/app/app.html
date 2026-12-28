@@ -1,15 +1,21 @@
 <app-header />
 <main>
-  <app-hero />
-  <app-about />
-  <app-projects />
-  <app-stack />
-  <app-offline />
+  @if (view.detailed()) {
+    <app-hero />
+    <app-about />
+    <app-projects />
+    <app-stack />
+    <app-offline />
+  } @else {
+    <app-simple />
+  }
   <app-contact />
 </main>
 <footer class="footer">
   <div class="container row">
     <span>© {{ year }} {{ profile.name }}</span>
-    <a href="https://github.com/Bifaniii/portfolio-web" target="_blank" rel="noopener">Feito com Angular e bastante café · ver código ↗</a>
+    @if (view.detailed()) {
+      <a href="https://github.com/Bifaniii/portfolio-web" target="_blank" rel="noopener">Feito com Angular e bastante café · ver código ↗</a>
+    }
   </div>
 </footer>

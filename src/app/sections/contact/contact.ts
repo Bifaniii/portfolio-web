@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { ViewService } from '../../core/view.service';
 import { PROFILE } from '../../data/portfolio.data';
 import { buildWhatsappUrl } from './whatsapp';
 
@@ -8,6 +9,7 @@ import { buildWhatsappUrl } from './whatsapp';
   styleUrl: './contact.scss',
 })
 export class Contact {
+  protected readonly view = inject(ViewService);
   protected readonly profile = PROFILE;
   protected readonly name = signal('');
   protected readonly message = signal('');

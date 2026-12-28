@@ -1,16 +1,23 @@
 <section id="contato" class="section">
   <div class="container layout">
     <div>
-      <span class="eyebrow">05 · contato</span>
-      <h2 class="section-title">Bora tomar um <em>café?</em></h2>
-      <p class="text">
-        Sou Analista de Sistemas na Object Data e sigo evoluindo como desenvolvedor Java. Se você tem uma oportunidade ou quer conversar
-        sobre algum projeto, me manda uma mensagem. Pode ser por aqui, que abre direto no meu WhatsApp.
-      </p>
+      @if (view.detailed()) {
+        <span class="eyebrow">05 · contato</span>
+        <h2 class="section-title">Bora tomar um <em>café?</em></h2>
+        <p class="text">
+          Sou Analista de Sistemas na Object Data e sigo evoluindo como desenvolvedor Java. Se você tem uma oportunidade ou quer conversar
+          sobre algum projeto, me manda uma mensagem. Pode ser por aqui, que abre direto no meu WhatsApp.
+        </p>
+      } @else {
+        <h2 class="section-title">Vamos <em>conversar?</em></h2>
+        <p class="text">Conte o que você precisa. A mensagem abre direto no meu WhatsApp e eu respondo por lá.</p>
+      }
       <ul class="channels">
         <li><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
-        <li><a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a [href]="profile.github" target="_blank" rel="noopener">GitHub ↗</a></li>
+        @if (view.detailed()) {
+          <li><a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a [href]="profile.github" target="_blank" rel="noopener">GitHub ↗</a></li>
+        }
       </ul>
     </div>
 

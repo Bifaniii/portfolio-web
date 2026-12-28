@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     summary:
       'Sistema de plantão para uma clínica veterinária, num caso proposto pela faculdade como se fosse um contrato real. Cuida da internação dos animais, das prescrições e das doses, para o time saber a qualquer hora o que precisa ser aplicado. Somos uma squad de 8 pessoas em Scrum, com tech lead, PO, scrum master e QA, e eu fui a referência técnica do backend.',
     highlights: [
-      'Sete microsserviços (usuários, baias, medicações, internação, prescrição, doses e relatórios), cada um com banco, branch e pipeline próprios',
+      'Sete microsserviços (usuários, baias, medicações, internação, prescrição, doses e relatórios), cada um com branch e pipeline próprios; seis deles com banco próprio',
       'Regras do contrato no código: capacidade das baias, isolamento para vacina vencida, bloqueio de interação proibida no mesmo horário e baia liberada só com a saída do animal',
       'Fiz o microsserviço de usuários: login com JWT, perfis com @PreAuthorize e recuperação de senha por e-mail; o token é validado pelos outros serviços',
       'Conduzi o de medicações com outro dev (registro ANVISA único, esquema contínuo ou sintomático) e revisava e ajustava o código que o time subia',
