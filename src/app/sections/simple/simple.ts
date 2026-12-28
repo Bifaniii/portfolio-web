@@ -28,6 +28,6 @@ export class Simple {
     { title: 'Conversa', text: 'Você conta o que precisa. Não precisa entender de tecnologia.' },
     { title: 'Proposta', text: 'Eu digo o que dá para fazer, o preço e o prazo.' },
     { title: 'Construção', text: 'Você vê o andamento e pede ajustes.' },
-    { title: 'Entrega', text: 'Coloco no ar e combinamos a manutenção.' },
+    { title: 'Entrega', text: 'Coloco no ar. O primeiro mês de manutenção é grátis.' },
   ];
 }

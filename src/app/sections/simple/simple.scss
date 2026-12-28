@@ -176,3 +176,14 @@ h1 {
   font-size: 1.1rem;
   color: var(--muted);
 }
+
+.included {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.about .btn {
+  margin-top: 8px;
+}
