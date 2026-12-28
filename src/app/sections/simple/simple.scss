@@ -169,3 +169,10 @@ h1 {
   margin-top: 32px;
   color: var(--muted);
 }
+
+.about p {
+  max-width: 60ch;
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
