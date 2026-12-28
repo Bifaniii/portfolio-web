@@ -157,27 +157,27 @@ export const BOOKS: Book[] = [
   { title: 'O Projeto Rosie', author: 'Graeme Simsion' },
 ];
 
-// Endereços locais (npm run demos). Antes de publicar, trocar pelos endereços no ar.
+// Cada demo tem repositório e projeto próprio na Vercel (Bifaniii/demo-*).
 export const DEMOS = [
   {
     name: 'Clínica Jardim Claro',
     kind: 'clínica',
     text: 'Lista de especialidades e pedido de horário.',
-    url: 'http://localhost:4301',
+    url: 'https://demo-clinica-navy.vercel.app',
     image: 'img/demo-clinica.webp',
   },
   {
     name: 'Farmácia Boa Esquina',
     kind: 'farmácia',
     text: 'Busca de produtos e lista para entrega ou retirada.',
-    url: 'http://localhost:4302',
+    url: 'https://demo-farmacia-iota.vercel.app',
     image: 'img/demo-farmacia.webp',
   },
   {
     name: 'Rabicho Feliz',
     kind: 'pet shop',
     text: 'Serviços para cães e gatos e agendamento de banho.',
-    url: 'http://localhost:4303',
+    url: 'https://demo-petshop-omega.vercel.app',
     image: 'img/demo-petshop.webp',
   },
 ];
