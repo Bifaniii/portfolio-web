@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
 const KEY = 'detalhes';
+const CLIENTS_PATH = '/servicos';
 
 @Injectable({ providedIn: 'root' })
 export class ViewService {
@@ -9,11 +10,18 @@ export class ViewService {
   toggle(): void {
     this.detailed.update((value) => !value);
     this.save(this.detailed());
+    if (this.detailed() && window.location.pathname === CLIENTS_PATH) {
+      window.history.replaceState(null, '', '/');
+    }
     document.documentElement.scrollTop = 0;
   }
 
   private initial(): boolean {
     const url = new URL(window.location.href);
+    if (url.pathname === CLIENTS_PATH) {
+      this.save(false);
+      return false;
+    }
     if (url.searchParams.has(KEY)) {
       this.save(true);
       // Sem a query na URL, os links de âncora não recarregam a página (base href="/").

@@ -1,10 +1,13 @@
 <header class="header">
   <div class="container bar">
-    <a href="#inicio" class="logo" aria-label="Início"><em>gb</em></a>
+    <a [href]="base + '#inicio'" class="logo" aria-label="Início"><em>gb</em></a>
 
     <nav class="nav" [class.open]="menuOpen()" aria-label="Seções">
       @for (link of links(); track link.href) {
-        <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+        <a [href]="base + link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+      @if (view.detailed()) {
+        <a href="/servicos" class="services-link">Serviços</a>
       }
     </nav>
 

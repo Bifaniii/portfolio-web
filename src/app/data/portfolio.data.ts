@@ -156,3 +156,28 @@ export const BOOKS: Book[] = [
   { title: 'A Biblioteca da Meia-Noite', author: 'Matt Haig' },
   { title: 'O Projeto Rosie', author: 'Graeme Simsion' },
 ];
+
+// Endereços locais (npm run demos). Antes de publicar, trocar pelos endereços no ar.
+export const DEMOS = [
+  {
+    name: 'Clínica Jardim Claro',
+    kind: 'clínica',
+    text: 'Lista de especialidades e pedido de horário.',
+    url: 'http://localhost:4301',
+    image: 'img/demo-clinica.webp',
+  },
+  {
+    name: 'Farmácia Boa Esquina',
+    kind: 'farmácia',
+    text: 'Busca de produtos e lista para entrega ou retirada.',
+    url: 'http://localhost:4302',
+    image: 'img/demo-farmacia.webp',
+  },
+  {
+    name: 'Rabicho Feliz',
+    kind: 'pet shop',
+    text: 'Serviços para cães e gatos e agendamento de banho.',
+    url: 'http://localhost:4303',
+    image: 'img/demo-petshop.webp',
+  },
+];

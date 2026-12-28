@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "demos": "./scripts/demos.sh",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false"

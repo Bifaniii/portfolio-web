@@ -15,6 +15,10 @@ export class Header {
 
   protected readonly view = inject(ViewService);
 
+  protected get base(): string {
+    return window.location.pathname;
+  }
+
   protected readonly links = computed(() =>
     this.view.detailed()
       ? [

@@ -1,13 +1,13 @@
 <section id="inicio" class="hero container">
   <div>
-    <h1>Sites e sistemas para o <em>seu negócio</em></h1>
+    <h1>Sites, suporte de TI e sistemas para pequenos negócios</h1>
     <p class="pitch">
-      Sou {{ profile.name }}, de São Paulo. Você me conta o que precisa e eu transformo em algo que funciona no
-      computador e no celular.
+      Sou {{ profile.name }} e atendo clínicas, farmácias e outros negócios da Zona Sul de São Paulo. Pode me
+      explicar o que precisa com as suas palavras.
     </p>
     <div class="cta">
       <a class="btn primary" [href]="quoteUrl" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
-      <a class="btn" href="#exemplos">Ver exemplos</a>
+      <a class="btn" [href]="base + '#exemplos'">Ver exemplos</a>
     </div>
   </div>
   <img [src]="profile.photo" alt="Foto de Guilherme Bifani num café" width="640" height="800" fetchpriority="high" />
@@ -15,8 +15,8 @@
 
 <section id="servicos" class="section">
   <div class="container">
-    <h2 class="section-title">O que eu <em>faço</em></h2>
-    <ul class="cards">
+    <h2 class="section-title">O que eu faço</h2>
+    <ul class="rows">
       @for (service of services; track service.title) {
         <li>
           <h3>{{ service.title }}</h3>
@@ -29,21 +29,25 @@
 
 <section id="exemplos" class="section">
   <div class="container">
-    <h2 class="section-title">Coisas que já <em>fiz</em></h2>
+    <h2 class="section-title">Exemplos de site</h2>
+    <p class="note">Montei estes sites com empresas inventadas. Nenhuma delas é cliente.</p>
     <ul class="cards">
-      @for (example of examples; track example.name) {
-        <li class="example">
-          <h3>{{ example.name }}</h3>
-          <p>{{ example.text }}</p>
-          <small>{{ example.origin }}</small>
-          @if (example.link) {
-            <a [href]="example.link.url" target="_blank" rel="noopener">{{ example.link.label }} ↗</a>
-          }
+      @for (demo of demos; track demo.name) {
+        <li class="demo">
+          <a [href]="demo.url" target="_blank" rel="noopener">
+            <img [src]="demo.image" [alt]="'Tela inicial do site de exemplo ' + demo.name" width="960" height="600" loading="lazy" />
+            <div>
+              <small>Exemplo de {{ demo.kind }}, empresa fictícia</small>
+              <h3>{{ demo.name }}</h3>
+              <p>{{ demo.text }}</p>
+              <span>Abrir o exemplo</span>
+            </div>
+          </a>
         </li>
       }
     </ul>
     <p class="more">
-      Quer saber como foram feitos?
+      Para ver projetos e tecnologias:
       <button type="button" class="btn" (click)="view.toggle()">Ver detalhes técnicos</button>
     </p>
   </div>
@@ -51,7 +55,7 @@
 
 <section id="como-funciona" class="section">
   <div class="container">
-    <h2 class="section-title">Como <em>funciona</em></h2>
+    <h2 class="section-title">Como funciona</h2>
     <ol class="cards steps">
       @for (step of steps; track step.title) {
         <li>

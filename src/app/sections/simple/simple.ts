@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ViewService } from '../../core/view.service';
-import { PROFILE } from '../../data/portfolio.data';
+import { DEMOS, PROFILE } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-simple',
@@ -13,36 +13,21 @@ export class Simple {
   protected readonly quoteUrl = `https://wa.me/${PROFILE.whatsapp}?text=${encodeURIComponent('Olá, Guilherme! Vi seu site e quero um orçamento.')}`;
 
   protected readonly services = [
-    { title: 'Site da sua empresa', text: 'Para o cliente conhecer o seu negócio, ver onde fica e falar com você.' },
-    { title: 'Catálogo de produtos', text: 'Seus produtos organizados num só lugar, fáceis de ver pelo celular.' },
-    { title: 'Sistema sob medida', text: 'Para controlar o que hoje está no caderno ou na planilha.' },
+    { title: 'Site para o seu negócio', text: 'Uma página onde o cliente vê o que você oferece e chama no WhatsApp.' },
+    { title: 'Suporte de TI', text: 'Ajudo quando o computador ou o sistema da empresa para de funcionar.' },
+    { title: 'Sistema sob medida', text: 'Um programa para o que hoje você anota em caderno ou planilha.' },
   ];
 
-  protected readonly examples = [
-    {
-      name: 'Plantão de uma clínica veterinária',
-      text: 'Mostra qual animal precisa de remédio, em que horário, e quem já foi medicado.',
-      origin: 'Projeto de faculdade, feito em equipe',
-      link: { label: 'Ver a tela de entrada', url: 'https://clinicavidapet.vercel.app' },
-    },
-    {
-      name: 'Assistente de viagens',
-      text: 'Uma conversa com inteligência artificial para ajudar a planejar a viagem.',
-      origin: 'Projeto de faculdade, feito em grupo',
-      link: { label: 'Experimentar', url: 'https://flyai-v4.vercel.app/' },
-    },
-    {
-      name: 'Tarefas da casa',
-      text: 'Os pais distribuem as tarefas, os filhos entregam e os pais aprovam.',
-      origin: 'Projeto de estudo',
-      link: null,
-    },
-  ];
+  protected readonly demos = DEMOS;
+
+  protected get base(): string {
+    return window.location.pathname;
+  }
 
   protected readonly steps = [
-    { title: 'Conversa', text: 'Você me conta o que precisa, do seu jeito. Não precisa saber nada de tecnologia.' },
-    { title: 'Proposta', text: 'Eu explico o que dá para fazer, quanto custa e em quanto tempo.' },
-    { title: 'Construção', text: 'Você acompanha e pede ajustes antes de ficar pronto.' },
-    { title: 'Entrega', text: 'Coloco no ar e combinamos como fica a manutenção.' },
+    { title: 'Conversa', text: 'Você conta o que precisa. Não precisa entender de tecnologia.' },
+    { title: 'Proposta', text: 'Eu digo o que dá para fazer, o preço e o prazo.' },
+    { title: 'Construção', text: 'Você vê o andamento e pede ajustes.' },
+    { title: 'Entrega', text: 'Coloco no ar e combinamos a manutenção.' },
   ];
 }

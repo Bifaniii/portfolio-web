@@ -2,5 +2,6 @@
   "framework": "angular",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/portfolio-web/browser"
+  "outputDirectory": "dist/portfolio-web/browser",
+  "rewrites": [{ "source": "/servicos", "destination": "/index.html" }]
 }

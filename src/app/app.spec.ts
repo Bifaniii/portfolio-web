@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { BOOKS, PATH, PROJECTS } from './data/portfolio.data';
+import { BOOKS, DEMOS, PATH, PROJECTS } from './data/portfolio.data';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -49,7 +49,7 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('h1')?.textContent).toContain('seu negócio');
+    expect(el.querySelector('h1')?.textContent).toContain('pequenos negócios');
     expect(el.querySelector('.featured')).toBeNull();
 
     el.querySelector<HTMLButtonElement>('.mode-btn')!.click();
@@ -57,5 +57,16 @@ describe('App', () => {
 
     expect(el.querySelector('h1')?.textContent).toContain('Guilherme Bifani');
     expect(el.querySelector('.featured')).not.toBeNull();
+  });
+
+  it('em /servicos abre a página de clientes, com os exemplos e o WhatsApp', async () => {
+    window.history.replaceState(null, '', '/servicos');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('.demo').length).toBe(DEMOS.length);
+    expect(el.querySelector('.hero a[href^="https://wa.me/5511964834564"]')).not.toBeNull();
+    window.history.replaceState(null, '', '/');
   });
 });
